@@ -1,0 +1,214 @@
+<ion-content class="cart-screen-content">
+
+  <div class="safe-header-wrapper">
+    <div class="cart-top-header">
+      <button class="back-arrow-btn" (click)="regresar()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </button>
+      <h1 class="cart-main-title">Mi Bolso</h1>
+    </div>
+  </div>
+
+  <div class="cart-count-container" *ngIf="carritoService.getCarrito().length > 0">
+    <p>Tienes <span>{{ carritoService.obtenerContador() }}</span> artículos en tu carrito</p>
+  </div>
+
+  <div class="cart-main-scroll-box" *ngIf="carritoService.getCarrito().length > 0">
+    
+    <div class="cart-items-list">
+      <div class="cart-product-card" *ngFor="let item of carritoService.getCarrito(); let i = index">
+        
+        <div class="cart-img-box">
+          <img [src]="item.imagen" [alt]="item.nombre">
+        </div>
+
+        <div class="cart-product-info">
+          <h3 class="cart-brand">{{ item.marca || 'Gloss Cosmetics' }}</h3>
+          <p class="cart-name">{{ item.nombre }}</p>
+          <p class="cart-price">S/ {{ item.precio | number:'1.2-2' }}</p>
+          
+          <span class="selected-tone-tag" [class.unique-tone]="item.tono === 'Único'">
+            Tono: {{ item.tono || 'Único' }}
+          </span>
+        </div>
+
+        <div class="cart-controls-column">
+          <button class="cart-delete-btn" (click)="eliminar(i)">
+            <ion-icon name="trash-outline"></ion-icon>
+          </button>
+          
+          <div class="cart-counter-box">
+            <button (click)="restar(i)">−</button>
+            <span>{{ item.cantidad }}</span>
+            <button (click)="sumar(i)">+</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="auth-required-banner" *ngIf="!usuarioLogueado">
+      <ion-icon name="log-in-outline"></ion-icon>
+      <p>Inicia sesión para seleccionar modo de envío y finalizar compra</p>
+    </div>
+
+    <div class="delivery-selection-box" *ngIf="usuarioLogueado">
+      <h4 class="delivery-title">Método de Entrega</h4>
+      
+      <div class="delivery-tabs-row">
+        <button 
+          type="button" 
+          class="delivery-tab-btn" 
+          [class.active-tab]="metodoEntrega === 'delivery'"
+          (click)="cambiarMetodo('delivery')">
+          <ion-icon name="bicycle-outline"></ion-icon>
+          <span>Delivery</span>
+        </button>
+
+        <button 
+          type="button" 
+          class="delivery-tab-btn" 
+          [class.active-tab]="metodoEntrega === 'tienda'"
+          (click)="cambiarMetodo('tienda')">
+          <ion-icon name="location-outline"></ion-icon>
+          <span>Tienda</span>
+        </button>
+      </div>
+
+      <div class="delivery-inputs-container" *ngIf="metodoEntrega === 'delivery'">
+        <div class="delivery-input-group">
+          <label>Dirección de envío (Solo Lima):</label>
+          <input 
+            type="text" 
+            placeholder="Ej: Av. Los Rosales 123" 
+            [(ngModel)]="direccionEnvio">
+        </div>
+
+        <div class="delivery-input-group">
+          <label>Teléfono de contacto:</label>
+          <input 
+            type="tel" 
+            placeholder="Ej: 999 888 777" 
+            [(ngModel)]="telefonoContacto"
+            maxlength="9">
+        </div>
+      </div>
+
+      <div class="store-sedes-container" *ngIf="metodoEntrega === 'tienda'">
+        <p class="store-subtitle">¿En qué sede lo recogerás?</p>
+
+        <div class="store-card-option" 
+             [class.selected-store]="sedeSeleccionada === 'pascana'" 
+             (click)="sedeSeleccionada = 'pascana'">
+          <div class="store-radio-circle">
+            <div class="store-radio-dot" *ngIf="sedeSeleccionada === 'pascana'"></div>
+          </div>
+          <div class="store-info-details">
+            <h5>Sede Pascana</h5>
+            <span class="store-badge-free">Gratis - Recojo en mostrador</span>
+            <p>Av. Pascana 456, Centro Comercial</p>
+            <a href="https://maps.app.goo.gl/J6ohLuDRERVwixea7" 
+               target="_blank" 
+               class="store-map-anchor"
+               (click)="$event.stopPropagation()">
+               Ver ubicación en el Mapa
+            </a>
+          </div>
+        </div>
+
+        <div class="store-card-option" 
+             [class.selected-store]="sedeSeleccionada === 'micaela'" 
+             (click)="sedeSeleccionada = 'micaela'">
+          <div class="store-radio-circle">
+            <div class="store-radio-dot" *ngIf="sedeSeleccionada === 'micaela'"></div>
+          </div>
+          <div class="store-info-details">
+            <h5>Sede Micaela</h5>
+            <span class="store-badge-free">Gratis - Recojo en mostrador</span>
+            <p>Av. Las Flores 123, Frente al parque</p>
+            <a href="https://maps.app.goo.gl/J6ohLuDRERVwixea7" 
+               target="_blank" 
+               class="store-map-anchor"
+               (click)="$event.stopPropagation()">
+               Ver ubicación en el Mapa
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="coupon-container">
+      <p class="coupon-title">¿Tienes un cupón de descuento?</p>
+      <div class="coupon-row">
+        <input 
+          type="text"
+          placeholder="Ingresa tu código aquí" 
+          [(ngModel)]="codigoCupon"
+          [disabled]="cuponAplicado"
+          class="coupon-input"
+        />
+        <button 
+          class="coupon-btn" 
+          (click)="aplicarCupon()" 
+          [disabled]="!codigoCupon || cuponAplicado">
+          {{ cuponAplicado ? 'Aplicado ✓' : 'Aplicar' }}
+        </button>
+      </div>
+      <p class="coupon-message success" *ngIf="cuponAplicado">
+        ¡Cupón aplicado! Tienes un {{ descuentoPorcentaje }}% de descuento. 🎉
+      </p>
+      <p class="coupon-message error" *ngIf="errorCupon">
+        {{ errorCupon }}
+      </p>
+    </div>
+
+    <div class="cart-summary-card">
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span class="summary-val">S/ {{ carritoService.obtenerTotal() | number:'1.2-2' }}</span>
+      </div>
+      
+      <div class="summary-row discount-row" *ngIf="cuponAplicado">
+        <span>Descuento Cupón ({{ descuentoPorcentaje }}%)</span>
+        <span class="summary-val discount-val">− S/ {{ obtenerDescuento() | number:'1.2-2' }}</span>
+      </div>
+      
+      <div class="summary-row">
+        <span>Costo de Envío</span>
+        <span class="summary-val" [class.delivery-free]="costoEnvio === 0">
+          {{ usuarioLogueado ? (costoEnvio > 0 ? 'S/ ' + (costoEnvio | number:'1.2-2') : 'Gratis') : 'Por determinar' }}
+        </span>
+      </div>
+      
+      <hr class="summary-divider">
+      
+      <div class="summary-row total-row">
+        <span>Total estimado</span>
+        <span class="total-price">S/ {{ obtenerTotalFinal() | number:'1.2-2' }}</span>
+      </div>
+    </div>
+
+    <button class="checkout-btn login-action-btn" *ngIf="!usuarioLogueado" (click)="irALogin()">
+      Iniciar Sesión
+    </button>
+
+    <button class="checkout-btn" 
+            *ngIf="usuarioLogueado" 
+            [disabled]="!formularioValido"
+            [class.disabled-checkout]="!formularioValido"
+            (click)="procesarCompra()">
+      Confirmar Pedido
+    </button>
+
+  </div> <div class="cart-empty-state" *ngIf="carritoService.getCarrito().length === 0">
+    <div class="empty-icon-circle">
+      <ion-icon name="bag-handle"></ion-icon>
+    </div>
+    <h3>Tu bolso está vacío</h3>
+    <p>Aún no has añadido cosméticos a tu orden. ¡Explora nuestro catálogo! ✨</p>
+    <button class="return-shop-btn" (click)="regresar()">Ver Catálogo</button>
+  </div>
+
+</ion-content>
+
+<app-bottom-navbar [pestanaActiva]="pestanaActiva"></app-bottom-navbar>

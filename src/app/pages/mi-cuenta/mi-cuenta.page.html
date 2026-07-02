@@ -1,0 +1,45 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="toolbar-gloss">
+    <ion-buttons slot="start">
+  <ion-back-button defaultHref="/perfil" text=""></ion-back-button>
+</ion-buttons>
+    <ion-title class="title-page">Mi cuenta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding content-encuadre">
+
+  <div class="form-container">
+
+    <div class="input-block">
+      <label class="input-label">Nombre completo</label>
+      <div class="input-wrapper">
+        <input type="text" [(ngModel)]="perfil.nombre" placeholder="Tu nombre">
+      </div>
+    </div>
+
+    <div class="input-block block-disabled">
+      <label class="input-label">Correo electrónico</label>
+      <div class="input-wrapper disabled-wrapper">
+        <input type="email" [(ngModel)]="perfil.correo" readonly="true">
+        <ion-icon name="lock-closed-outline" class="icon-lock"></ion-icon>
+      </div>
+    </div>
+
+    <div class="input-block">
+      <label class="input-label">Número de teléfono</label>
+      <div class="input-wrapper">
+        <input type="tel" [(ngModel)]="perfil.telefono" placeholder="Ej: +51 999 888 777">
+      </div>
+    </div>
+
+    <div class="button-container">
+      <button class="btn-guardar" (click)="guardarCambiosPerfil()" [disabled]="guardando">
+        <span *ngIf="!guardando">Guardar cambios</span>
+        <ion-spinner name="crescent" *ngIf="guardando"></ion-spinner>
+      </button>
+    </div>
+
+  </div>
+
+</ion-content>

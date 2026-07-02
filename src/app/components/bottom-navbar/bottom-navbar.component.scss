@@ -1,0 +1,98 @@
+:host {
+  display: block;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 99999 !important; 
+  background: transparent;
+}
+
+.bottom-navbar {
+  background: #ff2d9a !important; 
+  border-top-left-radius: 25px !important;
+  border-top-right-radius: 25px !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  justify-content: space-around !important;
+  align-items: center !important;
+  padding: 12px 10px 26px 10px !important; 
+  box-shadow: 0 -5px 20px rgba(255, 45, 154, 0.25) !important;
+  width: 100% !important;
+  height: 75px;
+
+  .nav-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: rgba(255, 255, 255, 0.65) !important; 
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    cursor: pointer !important;
+    flex: 1 !important;
+    min-width: 50px !important;
+    transition: all 0.2s ease-in-out;
+
+    ion-icon {
+      font-size: 24px !important;
+      margin-bottom: 3px !important;
+      color: inherit !important;
+      transition: transform 0.2s ease;
+    }
+
+    span {
+      white-space: nowrap !important;
+      color: inherit !important;
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    &:active {
+      ion-icon {
+        transform: scale(0.9);
+      }
+    }
+  }
+
+  
+  .active-nav {
+    color: #ffffff !important; 
+    
+    ion-icon {
+      color: #ffffff !important;
+      animation: popIn 0.3s ease-in-out;
+    }
+    
+    span {
+      font-weight: 700 !important;
+    }
+  }
+
+  .badge-nav {
+    position: relative !important;
+    
+    .badge {
+      position: absolute !important;
+      top: -4px !important;
+      right: 12px !important;
+      background: #ffffff !important;
+      color: #ff2d9a !important;
+      font-size: 10px !important;
+      font-weight: bold !important;
+      border-radius: 50% !important;
+      width: 16px !important;
+      height: 16px !important;
+      display: flex !important;
+      justify-content: center !important;
+      align-items: center !important;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+    }
+  }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.8); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}

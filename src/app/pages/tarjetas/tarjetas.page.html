@@ -1,0 +1,54 @@
+<ion-content>
+  <div class="contenedor-tarjetas-page">
+    
+    <div class="header-alternativo">
+      <button class="btn-regresar" (click)="regresar()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </button>
+      <h2 class="titulo-pagina">Mis Tarjetas</h2>
+    </div>
+    
+    <div class="cabecera-interna">
+      <p class="subtitulo">Administra tus métodos de pago guardados para compras más rápidas.</p>
+      <button class="btn-nueva-tarjeta" (click)="abrirFormularioTarjeta()">
+        + Agregar Tarjeta
+      </button>
+    </div>
+
+    <div *ngIf="cargandoTarjetas" class="loader-box">
+      <ion-spinner name="crescent"></ion-spinner>
+    </div>
+
+    <div *ngIf="!cargandoTarjetas && tarjetasList.length === 0" class="vacio-box">
+      <ion-icon name="card-outline"></ion-icon>
+      <p>No tienes tarjetas guardadas en tu cuenta de GLOSS. ✨</p>
+    </div>
+
+    <div class="grid-tarjetas" *ngIf="!cargandoTarjetas && tarjetasList.length > 0">
+      <div class="tarjeta-premium-rosa" *ngFor="let tarjeta of tarjetasList">
+        
+        <div class="top-card">
+          <span class="marca">{{ tarjeta.marca }}</span>
+          <button class="btn-eliminar" (click)="eliminarTarjeta(tarjeta)">
+            <ion-icon name="trash-outline"></ion-icon>
+          </button>
+        </div>
+
+        <p class="numero">{{ tarjeta.nroEnmascarado }}</p>
+
+        <div class="footer-card">
+          <div class="col">
+            <span class="label">TITULAR</span>
+            <span class="val">{{ tarjeta.titular }}</span>
+          </div>
+          <div class="col right">
+            <span class="label">VENCE</span>
+            <span class="val">{{ tarjeta.mes }}/{{ tarjeta.anio }}</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</ion-content>

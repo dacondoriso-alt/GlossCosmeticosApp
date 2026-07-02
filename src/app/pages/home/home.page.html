@@ -1,0 +1,235 @@
+<ng-container *ngIf="!categoriaActiva">
+  <ion-content class="home-content">
+
+    <div class="header">
+      <div>
+        <p class="welcome">Bienvenid@ a</p>
+        <h1 class="brand">Gloss Cosmetic</h1>
+      </div>
+      <button class="menu-burger-btn" (click)="toggleDarkMode()" style="background: transparent; border: none; padding: 5px;">
+        <ion-icon [name]="darkMode ? 'sunny-outline' : 'moon'" class="menu-icon"></ion-icon>
+      </button>
+    </div>
+
+    <div class="search-row">
+      <div class="search-box">
+        <ion-icon name="search-outline"></ion-icon>
+        <input 
+          type="text" 
+          placeholder="Buscar productos..." 
+          [(ngModel)]="textoBuscar"
+          (input)="buscarProducto()"
+        />
+      </div>
+      <button class="filter-btn" (click)="abrirFiltros()">
+        <ion-icon name="options-outline"></ion-icon>
+      </button>
+    </div>
+
+    <div class="banner">
+      <img [src]="banners[currentBanner]" alt="Banner Gloss">
+    </div>
+
+    <div class="categories-row">
+      <div 
+        *ngFor="let cat of categorias" 
+        (click)="irACategoria(cat.nombre)"
+        class="category-wrapper"
+      >
+        <div class="category-pink-box" *ngIf="cat.nombre === 'SkinCare'">
+          <span>{{ cat.nombre }}</span>
+        </div>
+
+        <div class="category-item" *ngIf="cat.nombre !== 'SkinCare'">
+          <div class="category-icon-box">
+            <ion-icon [name]="cat.icono"></ion-icon>
+          </div>
+          <p>{{ cat.nombre }}</p>
+        </div>
+      </div>
+    </div>
+
+   <div class="section-title-container">
+     <h2 class="section-title">Popular ✨</h2>
+     <a class="see-more" style="cursor: pointer;" (click)="irACategoria('Todos')">Ver más</a>
+   </div>
+
+    <div class="products-grid">
+      <div class="product-card" *ngFor="let producto of productosMostrados">
+        <span class="badge-sale" *ngIf="producto.sale && producto.disponible">SALE</span>
+        <span class="badge-soldout" *ngIf="!producto.disponible">AGOTADO</span>
+        
+        <button class="wishlist-btn" (click)="toggleLike(producto); $event.stopPropagation()">
+          <ion-icon 
+            [name]="isProductLiked(producto) ? 'heart' : 'heart-outline'" 
+            [style.color]="isProductLiked(producto) ? '#ff2d9a' : ''">
+          </ion-icon>
+        </button>
+
+        <img [src]="producto.imagen" [alt]="producto.nombre" class="product-img" [class.exhausted]="!producto.disponible">
+        
+        <div class="product-info">
+          <h3 class="product-brand">{{ producto.marca }}</h3>
+          <p class="product-name">{{ producto.nombre }}</p>
+          <div class="price-container">
+            <ng-container *ngIf="producto.precioOferta; else precioNormalSinOferta">
+              <span class="old-price">S/ {{ producto.precio | number:'1.2-2' }}</span>
+              <span class="current-price">S/ {{ producto.precioOferta | number:'1.2-2' }}</span>
+            </ng-container>
+            <ng-template #precioNormalSinOferta>
+              <span class="current-price">S/ {{ producto.precio | number:'1.2-2' }}</span>
+            </ng-template>
+          </div>
+        </div>
+        
+        <button class="view-more-btn" *ngIf="producto.disponible" (click)="irADetalle(producto)">Ver más</button>
+        <button class="view-more-btn disabled-btn" *ngIf="!producto.disponible" disabled>Agotado</button>
+      </div>
+
+      <div class="no-results" *ngIf="productosMostrados.length === 0">
+        <p>No se encontraron productos 🔍</p>
+      </div>
+    </div>
+
+  </ion-content>
+</ng-container>
+
+
+<ng-container *ngIf="categoriaActiva">
+  <ion-content class="category-screen-content">
+
+    <div class="category-top-header">
+      <button class="back-arrow-btn" (click)="volverAlHome()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </button>
+      <h1 class="category-main-title">Catálogo</h1>
+      <button class="menu-burger-btn" (click)="toggleDarkMode()">
+        <ion-icon [name]="darkMode ? 'sunny-outline' : 'moon'"></ion-icon>
+      </button>
+    </div>
+
+    <div class="category-search-row">
+      <div class="category-search-box">
+        <ion-icon name="search-outline" class="search-pink-icon"></ion-icon>
+        <input 
+          type="text" 
+          placeholder="Buscar productos..." 
+          [(ngModel)]="textoBuscar"
+          (input)="buscarProducto()"
+        />
+      </div>
+      <button class="category-filter-btn" (click)="abrirFiltros()">
+        <ion-icon name="options-outline"></ion-icon>
+      </button>
+    </div>
+
+    <div class="scrolling-tabs-container">
+      <div class="internal-categories-tabs">
+        <div 
+          *ngFor="let cat of categorias" 
+          (click)="irACategoria(cat.nombre)"
+          class="tab-item-wrapper"
+        >
+          <div class="tab-pink-box" *ngIf="categoriaActiva === cat.nombre">
+            <span>{{ cat.nombre }}</span>
+          </div>
+
+          <div class="tab-circle-item" *ngIf="categoriaActiva !== cat.nombre">
+            <div class="tab-icon-circle">
+              <ion-icon [name]="cat.icono"></ion-icon>
+            </div>
+            <p class="tab-icon-name">{{ cat.nombre }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="category-products-wrapper">
+      <div class="products-grid">
+        
+        <div class="product-card" *ngFor="let producto of productosCategoria">
+          <span class="badge-sale" *ngIf="producto.sale && producto.disponible">SALE</span>
+          <span class="badge-soldout" *ngIf="!producto.disponible">AGOTADO</span>
+          
+          <button class="wishlist-btn" (click)="toggleLike(producto); $event.stopPropagation()">
+            <ion-icon 
+              [name]="isProductLiked(producto) ? 'heart' : 'heart-outline'" 
+              [style.color]="isProductLiked(producto) ? '#ff2d9a' : ''">
+            </ion-icon>
+          </button>
+
+          <img [src]="producto.imagen" [alt]="producto.nombre" class="product-img" [class.exhausted]="!producto.disponible">
+          
+          <div class="product-info">
+            <h3 class="product-brand">{{ producto.marca }}</h3>
+            <p class="product-name">{{ producto.nombre }}</p>
+            <div class="price-container">
+              <ng-container *ngIf="producto.precioOferta; else precioNormalCat">
+                <span class="old-price">S/ {{ producto.precio | number:'1.2-2' }}</span>
+                <span class="current-price">S/ {{ producto.precioOferta | number:'1.2-2' }}</span>
+              </ng-container>
+              <ng-template #precioNormalCat>
+                <span class="current-price">S/ {{ producto.precio | number:'1.2-2' }}</span>
+              </ng-template>
+            </div>
+          </div>
+          
+          <button class="view-more-btn" *ngIf="producto.disponible" (click)="irADetalle(producto)">Ver más</button>
+          <button class="view-more-btn disabled-btn" *ngIf="!producto.disponible" disabled>Agotado</button>
+        </div>
+
+      </div>
+
+      <div class="no-results" *ngIf="productosCategoria.length === 0">
+        <p>Pronto completaremos esta sección con lo mejor de {{ categoriaActiva }} ✨</p>
+      </div>
+    </div>
+
+  </ion-content>
+</ng-container>
+
+
+<ion-modal [isOpen]="modalFiltrosAbierto" (didDismiss)="cerrarFiltros()" [breakpoints]="[0, 0.88]" [initialBreakpoint]="0.88" class="gloss-premium-modal">
+  <ng-template>
+    <div class="modal-filters-container">
+      <div class="modal-handle"></div>
+      
+      <div class="modal-header">
+        <h3>Ordenar productos</h3>
+        <button class="close-modal-btn" (click)="cerrarFiltros()">Cerrar</button>
+      </div>
+      
+      <div class="filters-list">
+        <div class="filter-option" [class.active-option]="filtroActual === 'todos'" (click)="aplicarFiltro('todos')">
+          <div class="icon-circle">
+            <ion-icon name="apps-outline"></ion-icon>
+          </div>
+          <span>Mostrar todo</span>
+        </div>
+        
+        <div class="filter-option" [class.active-option]="filtroActual === 'menor-precio'" (click)="aplicarFiltro('menor-precio')">
+          <div class="icon-circle">
+            <ion-icon name="arrow-down-outline"></ion-icon>
+          </div>
+          <span>Precio: Menor a Mayor</span>
+        </div>
+        
+        <div class="filter-option" [class.active-option]="filtroActual === 'mayor-precio'" (click)="aplicarFiltro('mayor-precio')">
+          <div class="icon-circle">
+            <ion-icon name="arrow-up-outline"></ion-icon>
+          </div>
+          <span>Precio: Mayor a Menor</span>
+        </div>
+        
+        <div class="filter-option" [class.active-option]="filtroActual === 'solo-ofertas'" (click)="aplicarFiltro('solo-ofertas')">
+          <div class="icon-circle">
+            <ion-icon name="sparkles-outline"></ion-icon>
+          </div>
+          <span>Solo ofertas especiales (SALE)</span>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</ion-modal>
+
+<app-bottom-navbar [pestanaActiva]="pestanaActiva"></app-bottom-navbar>

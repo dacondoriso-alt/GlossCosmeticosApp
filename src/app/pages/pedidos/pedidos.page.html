@@ -1,0 +1,45 @@
+<ion-content [fullscreen]="true" class="fondo-maquillaje">
+
+  <div class="cabecera-interna-gloss">
+    <div class="contenedor-flecha-volver" (click)="regresar()">
+      <ion-icon name="arrow-back-outline" class="icono-volver-rosa"></ion-icon>
+    </div>
+    <h1 class="titulo-mis-pedidos">Mis Pedidos</h1>
+    <div class="espacio-vacio"></div> 
+  </div>
+
+  <div *ngIf="cargando" class="msg-box">
+    <ion-spinner name="crescent" class="spinner-rosa"></ion-spinner>
+  </div>
+
+  <div class="contenedor-pedidos" *ngIf="!cargando">
+
+    <div class="pedido-casilla" *ngFor="let p of pedidos" (click)="irADetalle(p.id)">
+      
+      <div class="icono-contenedor">
+        <div class="cuadro-rosa-suave">
+          <ion-icon name="cube-outline" class="icono-paquete-real"></ion-icon>
+        </div>
+      </div>
+
+      <div class="info-contenedor">
+        <h2 class="txt-id">Pedido #{{ p.idFormateado }}</h2>
+        <p class="txt-fecha-hora">{{ p.fecha }} <span class="punto">•</span> {{ p.hora }}</p>
+        <span class="txt-estado status-{{ p.estado.toLowerCase() }}">{{ p.estado }}</span>
+      </div>
+
+      <div class="accion-contenedor">
+        <span class="txt-precio">S/ {{ p.total | number:'1.2-2' }}</span>
+        <ion-icon name="chevron-forward-outline" class="flecha-detalle"></ion-icon>
+      </div>
+
+    </div>
+
+    <div *ngIf="pedidos.length === 0" class="msg-box">
+      <ion-icon name="bag-handle-outline" class="icon-vacio"></ion-icon>
+      <p class="texto-vacio">Aún no has realizado pedidos</p>
+    </div>
+
+  </div>
+
+</ion-content>

@@ -1,0 +1,51 @@
+<ion-content>
+  <div class="contenedor-ayuda-page">
+    
+    <div class="header-alternativo">
+      <button class="btn-regresar" (click)="regresar()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </button>
+      <h2 class="titulo-pagina">Centro de Ayuda</h2>
+    </div>
+    
+    <div class="cabecera-interna">
+      <p class="subtitulo">¿Tienes alguna duda o inconveniente con tu orden? Revisa nuestras respuestas rápidas o contáctate con nuestro equipo.</p>
+    </div>
+
+    <div class="seccion-faqs">
+      <h3 class="titulo-seccion">Preguntas Frecuentes</h3>
+      
+      <div class="bloque-faq" *ngFor="let faq of faqs; let i = index" [class.faq-activo]="faq.abierto" (click)="toggleFaq(i)">
+        <div class="faq-pregunta-row">
+          <span class="texto-pregunta">{{ faq.pregunta }}</span>
+          <ion-icon [name]="faq.abierto ? 'chevron-up-outline' : 'chevron-down-outline'" class="icon-flecha"></ion-icon>
+        </div>
+        <div class="faq-respuesta-container" *ngIf="faq.abierto">
+          <p class="texto-respuesta">{{ faq.respuesta }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="seccion-soporte-canales">
+      <h3 class="titulo-seccion">Soporte Directo</h3>
+      
+      <div class="grid-canales">
+        <button class="card-canal btn-ws" (click)="contactarWhatsApp()">
+          <ion-icon name="logo-whatsapp"></ion-icon>
+          <span>WhatsApp</span>
+        </button>
+
+        <button class="card-canal btn-call" (click)="llamarSoporte()">
+          <ion-icon name="call-outline"></ion-icon>
+          <span>Llamar</span>
+        </button>
+
+        <button class="card-canal btn-mail" (click)="enviarCorreo()">
+          <ion-icon name="mail-outline"></ion-icon>
+          <span>Correo</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

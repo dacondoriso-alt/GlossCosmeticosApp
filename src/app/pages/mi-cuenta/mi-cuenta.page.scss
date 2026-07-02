@@ -1,0 +1,144 @@
+$fucsia-gloss: #ff2d9a;
+$gris-borde: #eaeaea;
+$gris-texto: #2c3e50;
+$gris-labels: #888888;
+
+.toolbar-gloss {
+  --background: #ffffff;
+  padding-top: 48px;     
+  padding-bottom: 12px;  
+  
+  display: flex;
+  align-items: center;
+
+  ion-buttons[slot="start"] {
+    margin-top: 0px;
+    margin-left: 6px;  
+  }
+
+  ion-back-button {
+    --color: #1e272e;
+    font-size: 16px;     
+  }
+}
+
+.title-page {
+  font-weight: 700;
+  font-size: 20px;       
+  color: #1e272e;
+  letter-spacing: -0.3px;
+  text-align: center;
+}
+
+.content-encuadre {
+  --background: #ffffff;
+}
+
+.form-container {
+  margin-top: 15px;
+  padding: 0 8px;        
+}
+
+.input-block {
+  margin-bottom: 18px;
+
+  .input-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: $gris-labels;
+    margin-bottom: 6px;
+    padding-left: 2px;
+  }
+
+  .input-wrapper {
+    background: #ffffff;
+    border: 1px solid $gris-borde;
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+
+    input {
+      border: none;
+      outline: none;
+      background: transparent;
+      width: 100%;
+      font-size: 14.5px;
+      color: $gris-texto;
+      font-weight: 500;
+    }
+  }
+
+  &.block-disabled {
+    .disabled-wrapper {
+      background: #f8f9fa; 
+      border-color: #f1f2f6;
+      input { color: #7f8c8d; }
+    }
+    .icon-lock { color: #b2bec3; font-size: 16px; margin-left: 6px; }
+  }
+}
+
+.button-container {
+  margin-top: 35px;
+  padding: 0 4px;
+  .btn-guardar {
+    background: $fucsia-gloss;
+    color: #ffffff;
+    width: 100%;
+    padding: 14px;
+    border-radius: 22px;
+    border: none;
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(255, 45, 154, 0.15);
+  }
+}
+
+:host-context(body.dark) {
+  ion-header .toolbar-gloss {
+    --background: #121212 !important;
+    
+    ion-back-button {
+      --color: #ffffff !important;
+    }
+  }
+
+  .title-page {
+    color: #ffffff !important;
+  }
+
+  ion-content.content-encuadre {
+    --background: #121212 !important;
+  }
+
+  .input-block {
+    .input-label {
+      color: #8e8e93 !important; 
+    }
+
+    .input-wrapper {
+      background: #1c1c1e !important; 
+      border-color: #2c2c2e !important;
+
+      input {
+        color: #ffffff !important; 
+      }
+    }
+
+    &.block-disabled {
+      .disabled-wrapper {
+        background: #141416 !important; 
+        border-color: #222224 !important;
+        
+        input {
+          color: #545456 !important; 
+        }
+      }
+      .icon-lock {
+        color: #545456 !important;
+      }
+    }
+  }
+}

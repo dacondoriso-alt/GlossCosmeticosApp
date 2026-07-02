@@ -1,0 +1,141 @@
+// Paleta Gloss Oficial
+$fucsia-gloss: #ff2d9a;
+$verde-bg: #e8f7f4;
+$verde-icon: #1abc9c;
+$rosa-bg: #fff0f6;
+
+.toolbar-gloss {
+  --background: #ffffff;
+  padding-top: 35px;  
+  padding-bottom: 5px;
+}
+
+.title-page {
+  font-weight: 700;
+  font-size: 21px;      
+  color: $fucsia-gloss;
+  letter-spacing: -0.3px;
+  text-align: center;
+}
+
+.loader-container {
+  text-align: center;
+  margin-top: 30px;
+}
+
+
+.notification-item {
+  --background: transparent;
+  --padding-start: 8px;   
+  --padding-end: 8px;    
+  --inner-padding-end: 0px;
+  margin-top: 5px;
+  margin-bottom: 15px;    
+  align-items: center;   
+
+  .text-box {
+    margin-left: 12px;    
+    
+    h3 {
+      font-weight: 700;
+      color: #2c3e50;
+      font-size: 15px;    
+      margin: 0 0 2px 0;
+    }
+
+    .desc {
+      color: #626d6e;    
+      font-size: 12.5px; 
+      line-height: 1.3;
+      margin: 0 0 4px 0;
+    }
+
+    .time-stamp {
+      font-size: 11px;    
+      color: #b2bec3;
+      display: block;
+    }
+  }
+}
+
+.icon-badge {
+  width: 44px;            
+  height: 44px;          
+  border-radius: 12px;    
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  ion-icon {
+    font-size: 22px;      
+  }
+
+  &.order {
+    background: $verde-bg;
+    color: $verde-icon;
+  }
+
+  &.coupon, &.promo {
+    background: $rosa-bg;
+    color: $fucsia-gloss;
+  }
+}
+
+.empty-container {
+  text-align: center;
+  margin-top: 100px;
+  h2 { font-weight: 700; color: #333; font-size: 18px; }
+  p { color: #888; font-size: 13px; }
+  .icon-circle {
+    width: 60px;
+    height: 60px;
+    background: $rosa-bg;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    ion-icon { font-size: 28px; }
+  }
+}
+
+
+:host-context(body.dark) {
+  
+  .toolbar-gloss, ion-toolbar {
+    --background: #121212 !important;
+    background: #121212 !important;
+  }
+
+  .notification-item {
+    .text-box {
+      h3 {
+        color: #ffffff !important; 
+      }
+      .desc {
+        color: #d1d1d6 !important; 
+      }
+      .time-stamp {
+        color: #8e8e93 !important; 
+      }
+    }
+  }
+
+  .icon-badge {
+    &.order {
+      background: rgba(26, 188, 156, 0.2) !important;
+    }
+    &.coupon, &.promo {
+      background: rgba(255, 45, 154, 0.2) !important;
+    }
+  }
+
+  .empty-container {
+    h2 { color: #ffffff !important; }
+    p { color: #8e8e93 !important; }
+    .icon-circle {
+      background: rgba(255, 45, 154, 0.2) !important;
+    }
+  }
+}

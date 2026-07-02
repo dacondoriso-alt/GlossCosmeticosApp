@@ -1,0 +1,31 @@
+<ion-footer class="ion-no-border">
+  <div class="bottom-navbar">
+    
+    <div class="nav-item" [class.active-nav]="pestanaActiva === 'home'" (click)="irAPestana('home')">
+      <ion-icon [name]="pestanaActiva === 'home' ? 'home-sharp' : 'home-outline'"></ion-icon>
+      <span>Home</span>
+    </div>
+
+    <div class="nav-item" [class.active-nav]="pestanaActiva === 'likes'" (click)="irAPestana('likes')">
+      <ion-icon [name]="pestanaActiva === 'likes' ? 'heart' : 'heart-outline'"></ion-icon>
+      <span>Likes</span>
+    </div>
+
+    <div class="nav-item badge-nav" [class.active-nav]="pestanaActiva === 'bolso'" (click)="irAPestana('bolso')">
+      <ion-icon [name]="pestanaActiva === 'bolso' ? 'bag-handle' : 'bag-handle-outline'"></ion-icon>
+      <span class="badge">1</span>
+      <span>Bolso</span>
+    </div>
+
+    <div class="nav-item" [class.active-nav]="pestanaActiva === 'perfil'" (click)="irAPestana('perfil')">
+      <ion-icon [name]="pestanaActiva === 'perfil' ? 'person' : 'person-outline'"></ion-icon>
+      <span>Perfil</span>
+    </div>
+
+    <div class="nav-item" [class.active-nav]="pestanaActiva === 'notis'" (click)="irAPestana('notis')">
+      <ion-icon [name]="pestanaActiva === 'notis' ? 'notifications' : 'notifications-outline'"></ion-icon>
+      <span>Notis</span>
+    </div>
+
+  </div>
+</ion-footer>

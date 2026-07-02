@@ -1,0 +1,69 @@
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ */
+@import '@ionic/angular/css/palettes/dark.system.css';
+
+* {
+  font-family: 'Poppins', sans-serif;
+}
+
+
+.category-top-header {
+  display: flex !important;
+  align-items: center !important;
+  gap: 15px !important;
+  padding: 30px 20px 8px 20px !important; 
+ 
+  background: var(--ion-background-color, #ffffff) !important;
+
+  button {
+    background: none !important;
+    border: none !important;
+    font-size: 28px !important;
+    color: #ff2d9a !important;
+    display: flex !important;
+    align-items: center !important;
+    padding: 0 !important;
+  }
+
+  .category-main-title {
+    color: #ff2d9a !important;
+    font-size: 34px !important;
+    font-weight: 700 !important;
+    margin: 0 !important;
+  }
+}
+
+.fav-count-container {
+  padding: 0 20px !important;
+  margin-top: 10px !important;
+  margin-bottom: 15px !important;
+  
+  p {
+   
+    color: var(--ion-color-step-600, #888888) !important; 
+    font-size: 14px !important;
+    margin: 0 !important;
+    
+    span {
+      color: #ff2d9a !important;
+      font-weight: 600 !important;
+    }
+  }
+}

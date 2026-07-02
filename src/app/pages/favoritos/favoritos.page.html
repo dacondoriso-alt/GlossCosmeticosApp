@@ -1,0 +1,62 @@
+<ion-content class="category-screen-content">
+  
+  <div *ngIf="pantallaLista" class="fade-in-page">
+    
+    <div class="category-top-header">
+      <button class="back-arrow-btn" (click)="regresarAlHome()">
+  <ion-icon name="arrow-back-outline"></ion-icon>
+</button>
+      <h1 class="category-main-title">Mis Favoritos</h1>
+    </div>
+
+    <div class="fav-count-container">
+      <p>
+        Tienes <span>{{ productosLikes.length }}</span> artículos guardados
+      </p>
+    </div>
+
+    <div class="category-products-wrapper">
+      <div class="products-grid" *ngIf="productosLikes.length > 0">
+        <div class="product-card" *ngFor="let producto of productosLikes">
+          <span class="badge-sale" *ngIf="producto.sale && producto.disponible">SALE</span>
+          <span class="badge-soldout" *ngIf="!producto.disponible">AGOTADO</span>
+          
+          <button class="wishlist-btn" (click)="quitarLike(producto)">
+            <ion-icon name="heart"></ion-icon>
+          </button>
+
+          <img [src]="producto.imagen" [alt]="producto.nombre" class="product-img" [class.exhausted]="!producto.disponible">
+          
+          <div class="product-info">
+            <h3 class="product-brand">{{ producto.marca }}</h3>
+            <p class="product-name">{{ producto.nombre }}</p>
+            <div class="price-container">
+              <ng-container *ngIf="producto.precioOferta; else precioNormalLikes">
+                <span class="old-price">S/ {{ producto.precio | number:'1.2-2' }}</span>
+                <span class="current-price">S/ {{ producto.precioOferta | number:'1.2-2' }}</span>
+              </ng-container>
+              <ng-template #precioNormalLikes>
+                <span class="current-price">S/ {{ producto.precio | number:'1.2-2' }}</span>
+              </ng-template>
+            </div>
+          </div>
+          
+          <button class="view-more-btn" *ngIf="producto.disponible" (click)="irADetalle(producto)">Ver más</button>
+          <button class="view-more-btn disabled-btn" *ngIf="!producto.disponible" disabled>Agotado</button>
+        </div>
+      </div>
+
+      <div class="no-results" *ngIf="productosLikes.length === 0">
+        <div class="icon-circle">
+          <ion-icon name="heart-outline"></ion-icon>
+        </div>
+        <h3>Tu lista está vacía</h3>
+        <p>Explora la tienda y guarda los productos <br>que más te enamoren. ✨</p>
+      </div>
+    </div>
+
+  </div>
+
+</ion-content>
+
+<app-bottom-navbar [pestanaActiva]="pestanaActiva"></app-bottom-navbar>

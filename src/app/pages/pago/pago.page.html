@@ -1,0 +1,110 @@
+<ion-content class="pago-screen-content">
+
+  <div class="safe-header-wrapper">
+    <div class="pago-top-header">
+      <button class="back-arrow-btn" (click)="regresar()" [disabled]="cargando">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </button>
+      <h1 class="pago-main-title">Pago Seguro</h1>
+    </div>
+  </div>
+
+  <div class="pago-main-container">
+
+    <div class="pago-summary-gradient-card">
+      <span class="card-label-top">Total a Pagar</span>
+      <h2 class="card-main-price">S/ {{ totalPagar | number:'1.2-2' }}</h2>
+      <div class="card-divider-white"></div>
+      
+      <div class="card-delivery-info">
+        <ion-icon [name]="metodoEntrega === 'tienda' ? 'storefront-outline' : 'bicycle-outline'"></ion-icon>
+        <div class="info-text-box">
+          <p class="delivery-mode-text">
+            {{ metodoEntrega === 'tienda' ? 'Recojo en tienda' : 'Envío a domicilio' }}
+          </p>
+          <p class="delivery-detail-text">
+            {{ sedeO_Direccion }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <h4 class="section-title">Selecciona tu método de pago</h4>
+
+    <div class="payment-tabs-row">
+      <button 
+        type="button" 
+        class="payment-tab-btn" 
+        [class.active-tab]="metodoPago === 'tarjeta'"
+        [disabled]="cargando"
+        (click)="cambiarMetodoPago('tarjeta')">
+        <ion-icon name="card-outline"></ion-icon>
+        <span>Tarjeta</span>
+      </button>
+
+      <button 
+        type="button" 
+        class="payment-tab-btn" 
+        [class.active-tab]="metodoPago === 'yape_plin'"
+        [disabled]="cargando"
+        (click)="cambiarMetodoPago('yape_plin')">
+        <ion-icon name="smartphone-outline"></ion-icon>
+        <span>Yape / Plin</span>
+      </button>
+    </div>
+
+    <div class="payment-inputs-wrapper" *ngIf="metodoPago === 'tarjeta'">
+      <p class="input-section-subtitle">Detalles de la tarjeta</p>
+
+      <div class="pago-input-group">
+        <input type="text" placeholder="Número de Tarjeta" [(ngModel)]="numeroTarjeta" [disabled]="cargando" maxlength="16">
+      </div>
+
+      <div class="pago-input-row-grid">
+        <div class="pago-input-group">
+          <input type="text" placeholder="MM/AA" [(ngModel)]="fechaExpiracion" [disabled]="cargando" maxlength="5">
+        </div>
+        <div class="pago-input-group">
+          <input type="password" placeholder="CVV" [(ngModel)]="cvv" [disabled]="cargando" maxlength="4">
+        </div>
+      </div>
+
+      <div class="pago-input-group">
+        <input type="text" placeholder="Nombre del Titular" [(ngModel)]="nombreTitular" [disabled]="cargando">
+      </div>
+    </div>
+
+    <div class="payment-yape-wrapper" *ngIf="metodoPago === 'yape_plin'">
+      <div class="qr-container-box">
+        <div class="qr-dotted-border">
+          <img src="assets/qr-pago.png" alt="QR Gloss Cosmetics" class="qr-image-asset" />
+        </div>
+      </div>
+
+      <p class="qr-instruction-text">Escanea el QR o envía tu pago al número:</p>
+      <h3 class="yape-phone-number">933 572 122</h3>
+      <p class="yape-business-name">Gloss Cosmetic S.A.C.</p>
+
+      <div class="pago-input-group operation-group">
+        <label class="operation-label">NÚMERO DE OPERACIÓN</label>
+        <input type="text" placeholder="Ej. 012345" [(ngModel)]="numeroOperacion" [disabled]="cargando">
+      </div>
+      
+      <p class="yape-footer-notice">Encuentra este número en tu comprobante de Yape o Plin.</p>
+    </div>
+
+    <button class="pay-action-btn" 
+            [disabled]="!formularioValido || cargando"
+            [class.btn-disabled]="!formularioValido || cargando"
+            (click)="confirmarPago()">
+      
+      <span *ngIf="!cargando">Confirmar Pago S/ {{ totalPagar | number:'1.2-2' }}</span>
+      
+      <div class="spinner-loading-container" *ngIf="cargando">
+        <ion-spinner name="crescent"></ion-spinner>
+        <span>Procesando pago, chula...</span>
+      </div>
+    </button>
+
+  </div>
+</ion-content>

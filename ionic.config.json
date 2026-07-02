@@ -1,0 +1,7 @@
+{
+  "name": "gloss-ionic-angular",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

@@ -1,0 +1,103 @@
+<ion-content class="product-detail-content">
+
+  <div class="detail-top-header" *ngIf="producto">
+    <button class="back-btn" (click)="regresar()">
+      <ion-icon name="arrow-back-outline"></ion-icon>
+    </button>
+    <button class="menu-btn">
+      <ion-icon name="menu-outline"></ion-icon>
+    </button>
+  </div>
+
+  <div class="detail-wrapper" *ngIf="producto">
+    
+    <div class="image-container">
+      <img [src]="producto.imagen" [alt]="producto.nombre" class="main-product-img">
+      <button class="detail-wishlist-btn" (click)="toggleLike()">
+        <ion-icon [name]="isLiked ? 'heart' : 'heart-outline'" [style.color]="isLiked ? '#ff2d9a' : ''"></ion-icon>
+      </button>
+    </div>
+
+    <div class="thumbnails-row" *ngIf="fotosAdicionales && fotosAdicionales.length > 0">
+      <img 
+        *ngFor="let foto of fotosAdicionales" 
+        [src]="foto" 
+        (click)="producto.imagen = foto"
+        class="thumb-img"
+        [class.active-thumb]="producto.imagen === foto"
+        alt="Miniatura Gloss"
+      >
+    </div>
+
+    <div class="info-container">
+      <span class="category-tag">CATEGORÍA: {{ producto.categoria || 'COSMÉTICOS' }}</span>
+      <h3 class="product-brand">{{ producto.marca }}</h3>
+      <h1 class="product-name">{{ producto.nombre }}</h1>
+
+      <div class="price-box">
+        <ng-container *ngIf="producto.precioOferta; else precioNormal">
+          <span class="old-price">S/ {{ producto.precio | number:'1.2-2' }}</span>
+          <span class="current-price">S/ {{ producto.precioOferta | number:'1.2-2' }}</span>
+          <span class="offer-badge">¡OFERTA!</span>
+        </ng-container>
+        <ng-template #precioNormal>
+          <span class="current-price">S/ {{ producto.precio | number:'1.2-2' }}</span>
+        </ng-template>
+      </div>
+
+      <div class="tones-section" *ngIf="producto?.listaTonos && producto.listaTonos.length > 0">
+        <p class="section-label">Elige tu Tono</p>
+        <div class="tones-row">
+          <button 
+            *ngFor="let tono of producto.listaTonos"
+            class="tone-circle" 
+            [class.active]="tonoSeleccionado === tono" 
+            [class.linea-agotado]="esTonoAgotado(tono)"
+            [disabled]="esTonoAgotado(tono)"
+            (click)="seleccionarTono(tono)"
+          >
+            {{ tono }}
+          </button>
+        </div>
+      </div>
+
+      <div class="purchase-container" style="width: 100%; margin-top: 15px;">
+        
+        <div class="banner-agotado" *ngIf="tonoSeleccionado !== null && tonoSeleccionado !== 'Único' && esTonoAgotado(tonoSeleccionado)">
+          <span>Agotado en tiendas</span>
+        </div>
+
+        <div class="purchase-row" *ngIf="tonoSeleccionado !== null && (tonoSeleccionado === 'Único' || !esTonoAgotado(tonoSeleccionado))">
+          <div class="counter-box">
+            <button (click)="decrementar()">−</button>
+            <span>{{ cantidad }}</span>
+            <button (click)="incrementar()">+</button>
+          </div>
+          
+          <button class="add-to-cart-btn" (click)="anadirAlCarrito()">
+            Añadir al Bolso
+          </button>
+        </div>
+
+        <div class="banner-seleccionar" *ngIf="tonoSeleccionado === null && producto?.listaTonos && producto.listaTonos.length > 0">
+          <span>Por favor, selecciona un tono disponible</span>
+        </div>
+
+      </div> 
+      
+      <div class="description-section">
+        <p class="description-title">Descripción del producto:</p>
+        <p class="description-text">
+          {{ producto.descripcionTexto || 'Este producto cuenta con fórmulas de alta densidad para una aplicación uniforme y un acabado impecable.' }}
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="no-product-error" *ngIf="!producto" style="text-align: center; padding: 40px; color: #666;">
+    <p>Cargando detalles... 🔍</p>
+  </div>
+</ion-content>
+
+<app-bottom-navbar [pestanaActiva]="pestanaActiva"></app-bottom-navbar>

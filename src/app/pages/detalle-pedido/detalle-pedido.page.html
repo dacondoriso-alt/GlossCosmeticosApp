@@ -1,0 +1,92 @@
+<ion-content [fullscreen]="true" class="fondo-detalle">
+
+  <div class="cabecera-detalle-gloss">
+    <div class="btn-atras" (click)="regresar()">
+      <ion-icon name="arrow-back-outline"></ion-icon>
+    </div>
+    <h1 class="titulo-centrado">Detalle del Pedido</h1>
+    <div class="bloque-vacio"></div>
+  </div>
+
+  <div *ngIf="cargando" class="cargando-box">
+    <ion-spinner name="crescent" class="spinner-rosa"></ion-spinner>
+  </div>
+
+  <div class="contenedor-boleta" *ngIf="!cargando && pedido" id="boleta-imprimible">
+
+    <div class="info-comercio">
+      <h2 class="nombre-tienda">GLOSS PERÚ</h2>
+      <p class="id-pedido">ID: {{ pedido.idFormateado }}</p>
+      <p class="fecha-pedido">Fecha: {{ pedido.fechaFull }}</p>
+    </div>
+
+    <div class="divisor-linea"></div>
+
+    <div class="bloque-gris-datos">
+      <p><strong>Método de Pago:</strong> <span class="txt-uppercase">{{ pedido.metodoPago }}</span></p>
+      <p><strong>Entrega:</strong> {{ pedido.metodoEntrega }}</p>
+      <p><strong>Sede:</strong> {{ pedido.sede }}</p>
+      <div class="fila-estado">
+        <strong>Estado:</strong>
+        <span class="tag-estado">{{ pedido.estado }}</span>
+      </div>
+    </div>
+
+    <div class="seccion-productos">
+      <h3 class="subtitulo-seccion">Productos</h3>
+
+      <div class="item-producto" *ngFor="let item of productosList">
+        <div class="info-item">
+          <p class="nombre-p">{{ item.nombre }}</p>
+          <p class="detalle-p">Tono: {{ item.tono }} | Cant: {{ item.cantidad }}</p>
+        </div>
+        <div class="precios-item">
+          <p class="precio-antes" *ngIf="item.precioAntes">S/ {{ item.precioAntes | number:'1.2-2' }}</p>
+          <p class="precio-ahora">S/ {{ item.precioAhora | number:'1.2-2' }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="divisor-linea"></div>
+
+    <div class="resumen-pago">
+      <div class="fila-resumen">
+        <span>Subtotal Productos</span>
+        <span>S/ {{ pedido.subtotal | number:'1.2-2' }}</span>
+      </div>
+      <div class="fila-resumen">
+        <span>Costo de Envío</span>
+        <span>S/ {{ pedido.costoEnvio | number:'1.2-2' }}</span>
+      </div>
+      <div class="fila-resumen cupon" *ngIf="pedido.descuento > 0">
+        <span>Cupón Aplicado</span>
+        <span>- S/ {{ pedido.descuento | number:'1.2-2' }}</span>
+      </div>
+
+      <div class="fila-total">
+        <span class="txt-total-grande">Total Pagado</span>
+        <span class="monto-total-fucsia">S/ {{ pedido.total | number:'1.2-2' }}</span>
+      </div>
+    </div>
+
+    <p style="text-align: center; color: #8e8e93; font-size: 13px; font-style: italic; margin-top: 30px;" class="solo-en-pdf">
+      ¡Gracias por tu compra en Gloss Perú! ✨
+    </p>
+
+  </div>
+
+<div class="botones-accion no-imprimir" style="padding: 0 24px 40px; display: flex; flex-direction: column; gap: 14px;">
+  
+  <ion-button expand="block" class="btn-cerrar" (click)="regresar()"
+              style="--background: #ff3399 !important; --color: #ffffff !important; --border-radius: 25px !important; height: 52px; font-weight: 600;">
+    Cerrar Detalle
+  </ion-button>
+
+  <ion-button expand="block" class="btn-pdf" (click)="descargarPDF()"
+              style="--background: #ffffff !important; --color: #ff3399 !important; --border-color: #ff3399 !important; --border-style: solid !important; --border-width: 1.5px !important; --border-radius: 25px !important; height: 52px; font-weight: 600;">
+    Descargar Boleta (PDF)
+  </ion-button>
+
+</div>
+
+</ion-content>

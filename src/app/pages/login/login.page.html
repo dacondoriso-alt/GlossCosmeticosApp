@@ -1,0 +1,84 @@
+<ion-content class="login-screen-content">
+
+  <div class="login-header-wrapper">
+    <button class="back-arrow-btn" (click)="regresar()">
+      <ion-icon name="arrow-back-outline"></ion-icon>
+    </button>
+  </div>
+
+  <div class="login-form-container">
+    
+    <div class="brand-section">
+      <h1 class="brand-logo">Gloss</h1>
+      <p class="brand-subtitle">Cosmetics</p>
+    </div>
+
+    <div class="welcome-text-box">
+      <h2>{{ esModoLogin ? '¡Bienvenida de vuelta!' : 'Crea tu Cuenta' }}</h2>
+      <p>{{ esModoLogin ? 'Ingresa tus credenciales para continuar realzando tu belleza.' : 'Regístrate hoy mismo para guardar tus bolsos y favoritos.' }}</p>
+    </div>
+
+    <form (ngSubmit)="procesarAutenticacion()" #authForm="ngForm" class="auth-fields-form">
+      
+      <div class="input-group-box" *ngIf="!esModoLogin">
+        <label>Nombre Completo</label>
+        <div class="input-wrapper">
+          <ion-icon name="person-outline"></ion-icon>
+          <input 
+            type="text" 
+            name="nombre" 
+            placeholder="Ej. Bella Flores" 
+            [(ngModel)]="datosForm.nombre">
+        </div>
+      </div>
+
+      <div class="input-group-box">
+        <label>Correo Electrónico</label>
+        <div class="input-wrapper">
+          <ion-icon name="mail-outline"></ion-icon>
+          <input 
+            type="email" 
+            name="correo" 
+            placeholder="tu-correo@gloss.com" 
+            [(ngModel)]="datosForm.correo" 
+            required>
+        </div>
+      </div>
+
+      <div class="input-group-box">
+        <label>Contraseña</label>
+        <div class="input-wrapper">
+          <ion-icon name="lock-closed-outline"></ion-icon>
+          <input 
+            [type]="mostrarContrasena ? 'text' : 'password'" 
+            name="contrasena" 
+            placeholder="••••••••" 
+            [(ngModel)]="datosForm.contrasena" 
+            required>
+          <button type="button" class="toggle-password-btn" (click)="mostrarContrasena = !mostrarContrasena">
+            <ion-icon [name]="mostrarContrasena ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+          </button>
+        </div>
+      </div>
+
+      <p class="error-feedback-msg" *ngIf="mensajeError">{{ mensajeError }}</p>
+
+      <button type="submit" class="auth-submit-btn">
+        <span>{{ esModoLogin ? 'Iniciar Sesión' : 'Registrarme' }}</span>
+        <ion-icon name="arrow-forward-outline"></ion-icon>
+      </button>
+
+    </form>
+
+    <div class="toggle-mode-footer">
+      <p>
+        {{ esModoLogin ? '¿Aún no tienes una cuenta?' : '¿Ya tienes una cuenta?' }}
+        <span class="toggle-action-link" (click)="alternarModo()">
+          {{ esModoLogin ? 'Regístrate aquí' : 'Inicia sesión' }}
+        </span>
+      </p>
+    </div>
+
+  </div>
+
+</ion-content>

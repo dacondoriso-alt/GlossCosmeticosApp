@@ -1,0 +1,39 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="toolbar-gloss">
+    <ion-title class="title-page">Notificaciones</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="loader-container" *ngIf="cargando">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+  </div>
+
+  <div class="empty-container" *ngIf="!cargando && notificaciones.length === 0">
+    <div class="icon-circle">
+      <ion-icon name="bell" color="primary"></ion-icon>
+    </div>
+    <h2>¡Todo al día!</h2>
+    <p>Pronto recibirás cupones sorpresa y estados de tus pedidos aquí.</p>
+  </div>
+
+  <ion-list lines="none" *ngIf="!cargando && notificaciones.length > 0">
+    <ion-item class="notification-item" *ngFor="let noti of notificaciones">
+      
+      <div class="icon-badge" [ngClass]="noti.type">
+        <ion-icon [name]="noti.icon || 'bell'"></ion-icon>
+      </div>
+
+      <ion-label class="ion-text-wrap text-box">
+        <h3>{{ noti.title }}</h3>
+        <p class="desc">{{ noti.desc }}</p>
+        <span class="time-stamp">{{ noti.fecha | date:'dd-MMM., hh:mm a.' : 'es' }}</span>
+      </ion-label>
+
+    </ion-item>
+  </ion-list>
+
+</ion-content>
+
+<app-bottom-navbar [pestanaActiva]="pestanaActiva"></app-bottom-navbar>

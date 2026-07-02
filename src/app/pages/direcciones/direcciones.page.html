@@ -1,0 +1,43 @@
+<ion-content>
+  <div class="contenedor-direcciones-page">
+    
+    <div class="header-alternativo">
+      <button class="btn-regresar" (click)="regresar()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </button>
+      <h2 class="titulo-pagina">Mis Direcciones</h2>
+    </div>
+    
+    <div class="cabecera-interna">
+      <p class="subtitulo">Ubicaciones guardadas de forma automática desde tu carrito o añadidas de forma manual para tus deliveries.</p>
+      <button class="btn-nueva-direccion" (click)="abrirFormularioDireccion()">
+        + Agregar Nueva Dirección
+      </button>
+    </div>
+
+    <div *ngIf="cargandoDirecciones" class="loader-box">
+      <ion-spinner name="crescent"></ion-spinner>
+    </div>
+
+    <div *ngIf="!cargandoDirecciones && direccionesList.length === 0" class="vacio-box">
+      <ion-icon name="location-outline"></ion-icon>
+      <p>No tienes direcciones guardadas en tu cuenta de GLOSS. ✨</p>
+    </div>
+
+    <div class="lista-direcciones" *ngIf="!cargandoDirecciones && direccionesList.length > 0">
+      <div class="item-direccion-gloss" *ngFor="let dir of direccionesList">
+        
+        <div class="info-dir">
+          <ion-icon name="location-outline" class="icon-pin"></ion-icon>
+          <p class="texto-dir">{{ dir.texto }}</p>
+        </div>
+        
+        <button class="btn-eliminar" (click)="eliminarDireccion(dir)">
+          <ion-icon name="trash-outline"></ion-icon>
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+</ion-content>

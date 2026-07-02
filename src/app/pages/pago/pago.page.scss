@@ -1,0 +1,389 @@
+.pago-screen-content {
+  --background: #fdf8fb;
+}
+
+.safe-header-wrapper {
+  padding-top: calc(env(safe-area-inset-top) + 12px);
+  background: transparent;
+  width: 100%;
+}
+
+.pago-top-header {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px 10px 20px;
+
+  .back-arrow-btn {
+    background: #fff;
+    border: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    color: #333;
+    font-size: 20px;
+    cursor: pointer;
+    &:disabled { opacity: 0.5; }
+  }
+
+  .pago-main-title {
+    margin: 0 0 0 16px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+}
+
+.pago-main-container {
+  padding: 12px 20px 40px 20px;
+}
+
+.pago-summary-gradient-card {
+  background: linear-gradient(135deg, #ff82c3 0%, #ff2d9a 100%);
+  border-radius: 24px;
+  padding: 24px;
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(255, 45, 154, 0.25);
+  margin-bottom: 24px;
+  text-align: center;
+
+  .card-label-top {
+    font-size: 13.5px;
+    font-weight: 500;
+    opacity: 0.9;
+    letter-spacing: 0.5px;
+  }
+
+  .card-main-price {
+    margin: 6px 0 14px 0;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  .card-divider-white {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.25);
+    width: 100%;
+    margin-bottom: 14px;
+  }
+
+  .card-delivery-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    ion-icon {
+      font-size: 22px;
+    }
+
+    .info-text-box {
+      text-align: left;
+      p { margin: 0; }
+       
+      .delivery-mode-text {
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .delivery-detail-text {
+        font-size: 11.5px;
+        opacity: 0.85;
+        font-weight: 500;
+        text-transform: uppercase;
+      }
+    }
+  }
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #2c2c2c;
+  margin: 0 0 14px 0;
+}
+
+.payment-tabs-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+
+  .payment-tab-btn {
+    flex: 1;
+    height: 48px;
+    border-radius: 16px;
+    border: 1.5px solid #ff2d9a;
+    background: #ffffff;
+    color: #ff2d9a;
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+
+    ion-icon { font-size: 18px; }
+
+    &.active-tab {
+      background: #ff2d9a;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(255, 45, 154, 0.15);
+    }
+    &:disabled { opacity: 0.6; }
+  }
+}
+
+.input-section-subtitle {
+  font-size: 12.5px;
+  color: #666;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.pago-input-group {
+  margin-bottom: 12px;
+  width: 100%;
+
+  input {
+    width: 100%;
+    height: 48px;
+    background: #ffffff;
+    border: 1px solid #f0e6eb;
+    border-radius: 14px;
+    padding: 0 16px;
+    font-size: 14px;
+    outline: none;
+    color: #2c2c2c;
+    font-weight: 500;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.01);
+    box-sizing: border-box;
+
+    &::placeholder { color: #aaa; }
+    &:focus { border-color: #ff2d9a; }
+    &:disabled { background: #f5f5f5; color: #999; }
+  }
+}
+
+.pago-input-row-grid {
+  display: flex;
+  gap: 12px;
+}
+
+.payment-yape-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 20px;
+  border: 1px solid #f0e6eb;
+
+  .qr-container-box {
+    margin-bottom: 14px;
+     
+    .qr-dotted-border {
+      border: 2px dashed #ff7faa;
+      border-radius: 20px;
+      padding: 10px;
+      background: #fdf8fb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 150px;
+      height: 150px;
+
+      .qr-image-asset {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        border-radius: 12px;
+      }
+    }
+  }
+
+  .qr-instruction-text {
+    font-size: 12.5px;
+    color: #666;
+    margin: 0 0 4px 0;
+  }
+
+  .yape-phone-number {
+    font-size: 24px;
+    font-weight: 800;
+    color: #ff2d9a;
+    margin: 0 0 2px 0;
+  }
+
+  .yape-business-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #333;
+    margin: 0 0 20px 0;
+  }
+
+  .operation-group {
+    text-align: left;
+    .operation-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #888;
+      display: block;
+      margin-left: 2px;
+      margin-bottom: 5px;
+    }
+    input {
+      background: #fdf8fb;
+    }
+  }
+
+  .yape-footer-notice {
+    font-size: 11px;
+    color: #ff2d9a;
+    font-weight: 600;
+    margin: 4px 0 0 0;
+  }
+}
+
+.pay-action-btn {
+  width: 100%;
+  background: #2c2c2c; 
+  color: #ffffff;
+  border: none;
+  border-radius: 16px;
+  padding: 16px;
+  font-size: 15px;
+  font-weight: 700;
+  margin-top: 26px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  .spinner-loading-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+     
+    ion-spinner {
+      --color: #ffffff;
+      width: 20px;
+      height: 20px;
+    }
+    span { font-size: 14px; }
+  }
+
+  &.btn-disabled {
+    background: #cccccc !important;
+    color: #888888 !important;
+    box-shadow: none !important;
+    cursor: not-allowed;
+  }
+}
+
+
+:host-context(body.dark) {
+  ion-content.pago-screen-content {
+    --background: #121212 !important;
+    background-color: #121212 !important;
+  }
+
+  .pago-top-header {
+    .back-arrow-btn {
+      background: #1c1c1e !important;
+      color: #ffffff !important;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+    }
+    .pago-main-title {
+      color: #ffffff !important;
+    }
+  }
+
+  .section-title {
+    color: #ffffff !important;
+  }
+
+  .payment-tabs-row {
+    .payment-tab-btn {
+      background: #1c1c1e !important;
+      border-color: #ff2d9a !important;
+      color: #ff2d9a !important;
+
+      &.active-tab {
+        background: #ff2d9a !important;
+        color: #ffffff !important;
+      }
+    }
+  }
+
+  .input-section-subtitle {
+    color: #a1a1a5 !important;
+  }
+
+  .pago-input-group {
+    input {
+      background: #1c1c1e !important;
+      border-color: #2c2c2e !important;
+      color: #ffffff !important;
+
+      &::placeholder {
+        color: #545456 !important;
+      }
+      &:focus {
+        border-color: #ff2d9a !important;
+      }
+      &:disabled {
+        background: #141416 !important;
+        color: #48484a !important;
+      }
+    }
+  }
+
+  .payment-yape-wrapper {
+    background: #1c1c1e !important;
+    border-color: #2c2c2e !important;
+
+    .qr-container-box {
+      .qr-dotted-border {
+        background: #141416 !important;
+        border-color: #ff2d9a !important;
+      }
+    }
+
+    .qr-instruction-text {
+      color: #a1a1a5 !important;
+    }
+
+    .yape-business-name {
+      color: #ffffff !important;
+    }
+
+    .operation-group {
+      .operation-label {
+        color: #74747a !important;
+      }
+      input {
+        background: #141416 !important;
+      }
+    }
+  }
+
+  
+  .pay-action-btn {
+    background: #ffffff !important;
+    color: #121212 !important;
+
+    ion-spinner {
+      --color: #121212 !important;
+    }
+
+    &.btn-disabled {
+      background: #2c2c2e !important;
+      color: #545456 !important;
+    }
+  }
+}

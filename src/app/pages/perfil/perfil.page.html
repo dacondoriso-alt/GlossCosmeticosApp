@@ -1,0 +1,113 @@
+<ion-content class="perfil-screen-content">
+
+  <div class="perfil-header-wrapper">
+    <div class="top-nav-row">
+      <button class="notis-top-btn" (click)="irA('notificaciones')">
+        <ion-icon name="notifications-outline"></ion-icon>
+      </button>
+    </div>
+
+    <div class="avatar-container">
+      <div class="avatar-circle">
+        <ion-icon name="person"></ion-icon>
+      </div>
+    </div>
+
+    <h1 class="main-title">Mi Perfil</h1>
+    
+    <h2 class="user-display-name">{{ nombreUsuario }}</h2>
+<p class="user-subtitle">{{ usuarioLogueado ? '¡Qué lindo verte hoy!' : 'Inicia sesión para ver tu info' }}</p>
+  </div>
+
+  <div class="quick-access-grid">
+    <div class="quick-item" (click)="irAPestanaDirecto('bolso')">
+      <div class="quick-icon-box">
+        <ion-icon name="bag-handle-outline"></ion-icon>
+      </div>
+      <span>Bolso</span>
+    </div>
+    
+    <div class="quick-item" (click)="irAPestanaDirecto('likes')">
+      <div class="quick-icon-box">
+        <ion-icon name="heart-outline"></ion-icon>
+      </div>
+      <span>Favoritos</span>
+    </div>
+
+    <div class="quick-item" (click)="irAPestanaDirecto('notis')">
+      <div class="quick-icon-box">
+        <ion-icon name="notifications-outline"></ion-icon>
+      </div>
+      <span>Notis</span>
+    </div>
+  </div>
+
+  <div class="perfil-list-wrapper">
+
+    <div class="perfil-list-item" (click)="irA('mi-cuenta')">
+      <div class="item-left-side">
+        <div class="item-icon-holder pink-bg">
+          <ion-icon name="person-outline"></ion-icon>
+        </div>
+        <span class="item-text">Mi cuenta</span>
+      </div>
+      <ion-icon name="chevron-forward-outline" class="item-arrow-right"></ion-icon>
+    </div>
+
+    <div class="perfil-list-item" (click)="irA('pedidos')">
+      <div class="item-left-side">
+        <div class="item-icon-holder pink-bg">
+          <ion-icon name="bag-handle-outline"></ion-icon>
+        </div>
+        <span class="item-text">Pedidos</span>
+      </div>
+      <ion-icon name="chevron-forward-outline" class="item-arrow-right"></ion-icon>
+    </div>
+
+    <div class="perfil-list-item" (click)="irA('tarjetas')">
+      <div class="item-left-side">
+        <div class="item-icon-holder pink-bg">
+          <ion-icon name="card-outline"></ion-icon>
+        </div>
+        <span class="item-text">Tarjetas</span>
+      </div>
+      <ion-icon name="chevron-forward-outline" class="item-arrow-right"></ion-icon>
+    </div>
+
+    <div class="perfil-list-item" (click)="irA('direcciones')">
+      <div class="item-left-side">
+        <div class="item-icon-holder pink-bg">
+          <ion-icon name="location-outline"></ion-icon>
+        </div>
+        <span class="item-text">Direcciones</span>
+      </div>
+      <ion-icon name="chevron-forward-outline" class="item-arrow-right"></ion-icon>
+    </div>
+
+    <div class="perfil-list-item" (click)="irA('centro-ayuda')">
+      <div class="item-left-side">
+        <div class="item-icon-holder pink-bg">
+          <ion-icon name="help-circle-outline"></ion-icon>
+        </div>
+        <span class="item-text">Centro de ayuda</span>
+      </div>
+      <ion-icon name="chevron-forward-outline" class="item-arrow-right"></ion-icon>
+    </div>
+
+    <div class="auth-action-box">
+      <button *ngIf="usuarioLogueado" class="logout-btn" (click)="cerrarSesion()">
+        <ion-icon name="log-out-outline"></ion-icon>
+        <span>Cerrar Sesión</span>
+      </button>
+
+      <button *ngIf="!usuarioLogueado" class="login-redirect-btn" (click)="irALoginRegistro()">
+        <ion-icon name="log-in-outline"></ion-icon>
+        <span>Iniciar Sesión / Crear Cuenta</span>
+      </button>
+    </div>
+
+  </div>
+
+</ion-content>
+
+<app-bottom-navbar [pestanaActiva]="'perfil'"></app-bottom-navbar>
